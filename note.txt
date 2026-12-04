@@ -1,1 +1,201 @@
 
+00:01
+Uh. Uh, data Marketplace database.
+
+  Speaker 1 00:06
+Uh, basically, what I've been doing is, um. Uh, this AI. They have an AI workflow right now that basically. Uh, generates, uh, the arc canonical data model. Based off of a data that we have in end of date contract, like in core. Um, so it goes and creates that data.
+
+00:32
+And then it profiles it. Like, basically, what's popular with stop popular. What's what columns are available? What's not available? What enums are available? It's not available. Blah, blah, blah, blah, for a particular product, right? And then, it basically says. Okay, what attributes do I actually need from a accounting point of view and a reporting point of view?
+
+00:50
+So there's like two agents that basically go and assess the the output and review it and everything like that. Okay. And then come back with, like, what do I actually need? Like, so, here's the gaps basically, right? Then. Okay, then, like all of that, gets rationalized in terms of like, what's the minimum number of data attributes that we need in order to complete all these requirements?
+
+01:13
+And then it goes to a data modeler and the data modeler draws it in this. Yes, in schemaforge. And then. After it's in schema Forge. Like all, and all the definitions are done, the enums are selected, and it's asking me questions the whole time and then basically. Uh, then it actually deploys the schema in postgres.
+
+01:36
+Okay, so that's over here. This is the schema so far. Nice. And each one of these. So, for example, okay, Financial electric classification. Uh, for each one of these. It creates all synthetic data. So, like the business event table, for example. Oh, this way, actually. Okay, all right, it's fine.
+
+02:05
+So, uh, it creates all the synthetic data. Nice, right in the event name and all these means, so you know, this is, like, finally, who I'm getting at is like, this is kind of becoming our Oracle, right? Yeah, this is what it should look like. This is what the table should f****** look like.
+
+02:29
+And uh, and Etc, right. But then, so the other key bit? Is an FTP over here. Um, if I run. Uh, this query over here. Where is it because it's kind of complicated this one? Uh, this one, like, so right now, I have a mortgage, right? And then this basically tells you for each object role.
+
+02:54
+So, for example, like for mortgages mortgage account, right? So, for mortgage accounts? These are the things the mortgage account is. Sorry, what are the attributes okay? Yeah, yeah, what are what tables yep are in scope? Are they optional required or conditional? Oh, that are allowed for that particular product?
+
+03:24
+Well. Now you know, like point is the reason why I tell you this right is because? Where is this coming from? Uh, whereas P product classification, product classification. Oops dot insert!
+
+03:51
+So protoclassification. I've just loaded term deposits, okay? All right. Okay, so? What we would have the ability to do now, right? So? Product category. Uh, where is that thing that I just had?
+
+  Speaker 2 04:26
+Deposit. Um deposit, I believe it was right. Deposits, categories, deposits.
+
+  Speaker 3 04:38
+Uh, he had this one. Oh yeah, okay,
+
+  Speaker 1 04:40
+That's oh. Product oh, product name is term deposit, right, whatever? No, okay, whatever. Good enough.
+
+05:00
+Okay.
+
+  Speaker 3 05:06
+Um, product name, because category you, your condition is.
+
+05:16
+Okay, maybe this is still now, so?
+
+05:23
+All right, yeah. So now you. Okay, this is our CDM, right? CDM. Attributes or? Uh, yeah, so basically.
+
+  Speaker 1 05:43
+Part. It was optional, blah, blah, blah, right. And then we have a accrual table, for example, accruals. Um. Balances. Uh, credit risk status, fair value. But whatever, whatever, right? Uh, interest terms maturity and renewal terms optionality. Blah, blah, blah. All of this kind of s***, you know what I mean?
+
+06:10
+Okay, okay. So, what would be interesting is like, you already have the data attributes and the descriptions, right? All we would really have to do is go against these tables
+
+  Speaker 3 06:24
+And compare and see what happens. Right? And then, if we want, we can go down to the data level. Uh, right, if we, if we query this thing on? On term deposits as well, right? And. What we have the like, basically.
+
+  Speaker 1 06:48
+Um, what you have the ability to do? Is actually point the your AI agent at postgres and use a query like this from FTP. Uh, to basically say, like, you know? Uh, create a view for term deposits with this, and this information, and uh, it will write the SQL for you using.
+
+07:10
+Uh, the underlying metadata model that's stored in here. You know, what I mean? Okay, okay, got it.
+
+  Speaker 3 07:18
+Okay, so something some something that tells us for the new deposit that are coming in? What will be the fields looking like, and what is the criteria for, like, like whether it will be optional required and what feeds to what, right?
+
+  Speaker 1 07:32
+Yeah, exactly. Okay, yeah. And then. So, did you do? You is, so the analysis that you just that you did so far, is it only for 5G, or did you do it for the demand deposits as well? No, I completed all three systems, uh? Yeah, yeah. So, yeah, let's do it for.
+
+07:56
+Or demand deposits. It's already modeled in here as well.
+
+  Speaker 3 07:59
+So we can do those as well and see how close we are. Okay, okay. Um, and if we're if we're and okay, so the the one drawback is like, this hasn't been fully approved yet, like these models. Um, but?
+
+  Speaker 1 08:17
+I actually don't know how much argument there will be. This would be a really good stress test. You know what I mean? Like, basically say. Uh, where are the data attributes in edw for a term deposit? Um, because that should be the universe. It should be pretty close to the universe.
+
+08:35
+It'll be pretty surprised if there was data attributes left over in 5G that were an inside edw, you know? Yeah, so that'll be interesting to basically see how much, what are we missing, right? Yeah, yeah. So, you already have the password and everything for the database, so you don't need me to tell you.
+
+08:53
+But, um, yeah, just, uh, like our data Marketplace, Dev database and stuff. Okay, yeah, yeah.
+
+09:05
+Yeah, FTP is the metadata model. And then, uh, fdpm mortgage is the actual data model.
+
+  Speaker 3 09:14
+Okay, but for the deposit, we have to create a new one, correct, or,
+
+  Speaker 1 09:19
+Uh, no, this is just no, I did mortgages first, and then after that, after that I just told them to keep writing to the same place. So that means it's a common one. Okay, okay, that's the name. Okay, okay, yeah, yeah, yeah, yeah, yeah. All right. And then, yeah, and the DDMI looks like this so far.
+
+09:37
+Good work.
+
+  Speaker 3 09:39
+Because this is inspired from the ontology thing or, uh, is this different one?
+
+  Speaker 1 09:43
+I know, okay, I say the ontologist thing, just because it was interesting. Yeah, and it was, like, I wonder. Uh, well, I mean, like, you had to have, uh, you know? Uh, you know, prompted you? I don't know if you prompted your way to edw or what you ended up doing.
+
+10:01
+You know what I mean. But like, uh, somehow, you managed to map it pretty well, you know what I mean, so? Uh, I was wondering, like it could be the case that, like, you know? That ontology thing. It would be number one. It would be interesting to see what would happen if we put it on top of our data model number one, right?
+
+10:19
+Then it would be interesting to see if we used it as like a go investigated data hub for me. Kind of situation, you know what I mean? Okay, instead of randomly making like, yeah, it will try to see the underlying metadata semantic layer, yeah. Yeah, yeah, we'll see what we'll see.
+
+10:38
+How am I talking Burns and everything, but? Yeah, okay, okay,
+
+  Speaker 3 10:42
+Make. So, the action item,
+
+  Speaker 1 10:44
+Oh no,
+
+  Speaker 3 10:46
+No, no, no, I like, that's not I'm focusing, like, yeah. So, the action item for me is to, uh, use this new data model that you build in our Dev here. So, see how it, uh, we we have to build a new, uh, view for our, uh, demand deposit.
+
+11:00
+Because term deposit, you say it's already there, but it does not have the 5G data, right? Uh, yeah, no, the all the data in here is synthetic, synthetic, okay, okay,
+
+  Speaker 1 11:09
+Yeah, yeah, so that's why, and like, it's synthetic, and it maps to these. Like, uh, you know, applicability and enum sets and all that kind of stuff like it's conditional and everything. Okay, so, like? Basically. Uh, like registered plan type code like, this is where you're going to have.
+
+11:28
+Uh, your RSP and all that kind of stuff, you know, what? I mean, okay? Right, it's pretty incredible what these AIS know, you know? Yeah, yeah, so? Uh, at the end of the day, like, you know? You should be able to map against this. Yes.
+
+  Speaker 3 11:48
+And uh, if you want, you could write it into the into the tables too, right? Like, into these tables? Okay, all right. You know, because these tables? These tables are going to be the fdp data model.
+
+  Speaker 1 12:04
+And then, like, these tables are also going to be an FTP one day. Which is our metadata?
+
+  Speaker 3 12:18
+Um. Get it.
+
+  Speaker 2 12:30
+Supports the mcp4p, uh, postgres database, or how do you do this data script, or how do you?
+
+  Speaker 1 12:39
+I exported my variables, and the other is a script. Yeah,
+
+  Speaker 2 12:42
+Yeah, I did the same for Arino as well. I put it in the enrollment variables and ask it to use it and connection. Yeah, that's that's what I did, right? Okay. That's how it works too. All right. Okay, yeah, I'll start on this next step, so see how it Maps with term deposits and demand deposits, and uh, for the vision.
+
+13:05
+It's mostly, uh, it's the same deposit term deposits, but uh, the difference is that, uh, it's mostly non-registered, and it also use and U.S currency and clad currency. The other two systems are purely CAD.
+
+13:24
+Okay, so okay for a while.
+
+  Speaker 1 13:31
+Like, I think this is a great news story if we if we get this all mapped. Did it work so we show it to George and basically say, hey look, we've now verified this against the deposit data in edw, like. Um, in fact, like this is a, these are four systems in edw for deposits.
+
+13:46
+There's more systems in edw with deposits, you know what I mean?
+
+  Speaker 2 13:53
+Okay, why don't we just get all of the deposits and load in the FTP? All right, yeah.
+
+  Speaker 3 14:01
+I'll see. How can I map and if you have any questions, I'll get back to you. So, one just one question, um, is this the main priority for me because you know that I'm also looking at the our full manual approach on the side? So I was connecting with gaurang and Siva and gave them like, whatever, the information I had, like all the all the ones that we tried previously experimented features.
+
+14:31
+Those kind of things, and then. Uh, the current SDP approach ours. Our snapshot changes work now, So currently with this HTTP, it's already there. Uh, the data is populating with whatever the data we have, so it's all good. Now, only if you go with this manual approach, uh, I don't want to implement anything before, uh, you know, producing a system design and getting feedback from you?
+
+14:53
+Go around and Siva, because you know they are the expert. And you know, we can pivot, if anything.
+
+  Speaker 1 15:06
+I'll let them build sorry. Let them build the manual approach. Oh, Rex. Okay, okay, I'm okay. Seems to know what he's talking about, too. Yes, he did. Yeah, yeah. So, I'm good with that as well. Perfect. Okay, all right. I in that case, I will ask them because he was asking me, like, um, what to do, and um, yeah, that's what I wanted to clarify.
+
+  Speaker 3 15:31
+So okay, then this manual case, let them design, and then we can have discussion. What are they coming up with? See if that fits, and then. Proceed okay? Okay, I'll link for inform govern on this.
+
+  Speaker 1 15:45
+Yeah, yeah, perfect time. These guys start turning their key, you know? Yes, yes. But, yeah, unfortunately, Shiva is going away. So, why Goring is the only one? Yeah, yeah. But yeah, he also seems to have, like, a lot of experience around this.
+
+  Speaker 3 15:59
+So, he's trying to be proactive or find things and solve the problems for us. So, yeah, I think we're in the world pretty good shape. Yeah, I think so, too. I think so, too. Honestly, man, like my? I, I know, we're gonna get this. I know, okay, from a databricks perspective, right?
+
+  Speaker 1 16:19
+Even though this hiccup with scd2 by temporal, I know that the platform is going to make us go faster. You know, it's a very. It's a very good platform, right? Yes. The name delay for us is going to be this model number one, uh, and people are walking around circles around it and not making decisions, and two is data sourcing right.
+
+16:39
+And, like, so Castle's been taking for forever to get the data out properly. We're gonna have the same problem, yes, but it's it's. We're doing this for edw, right? Uh, like, we'll do it for deposits. Drain all the deposit data either load into FTP and basically say hey retail banking job.
+
+17:00
+We're done, you know, okay, like? Uh, and we'll go do the same thing for loans because I know they got loans in there too. Yep, right? You know, and I think this will be a huge big news story if we, uh, end up doing this. They're doing this well, all right.
+
+17:19
+Okay, and in the meantime, we'll let the other data trickle in all right, all right, yeah. Okay, Mike. Yeah, I think the plan is good, um. Yeah, I'll inform them and and get started on this one. So, I'll be focusing on this one. Okay. Alrighty, thank you. Thank you, bye.
